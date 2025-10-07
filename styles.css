@@ -47,6 +47,7 @@ body {
     height: 120px;
     object-fit: contain;
     filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.5));
+    border-radius: 50%;
 }
 
 .nav-menu {
@@ -341,6 +342,40 @@ body {
 
 .gallery-item:hover .gallery-overlay {
     transform: translateY(0);
+}
+
+.gallery-item.expanded {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90vmin;
+    height: 90vmin;
+    z-index: 2000;
+    border-radius: 15px;
+}
+
+.gallery-item.expanded img {
+    transform: scale(1);
+}
+
+.gallery-overlay.show {
+    transform: translateY(0);
+}
+
+.gallery-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.9);
+    z-index: 1999;
+    display: none;
+}
+
+.gallery-backdrop.active {
+    display: block;
 }
 
 /* Sección Contacto */

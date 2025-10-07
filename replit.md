@@ -32,6 +32,7 @@ Portafolio web de una página (single page) con navegación lateral, desarrollad
 - Cortes modernos y clásicos
 - Afeitado profesional
 - Arreglo y diseño de barba
+- Asesoramiento personalizado de estilo
 
 ## Redes Sociales
 - WhatsApp
