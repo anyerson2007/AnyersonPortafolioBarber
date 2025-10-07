@@ -222,6 +222,21 @@ body {
     background-color: var(--light-black);
 }
 
+.profile-photo {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.profile-photo img {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 5px solid var(--gold);
+    object-fit: cover;
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+}
+
 .about-content {
     max-width: 900px;
     margin: 0 auto;
@@ -310,6 +325,7 @@ body {
     border-radius: 15px;
     aspect-ratio: 1;
     cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .gallery-item img {
@@ -344,38 +360,14 @@ body {
     transform: translateY(0);
 }
 
-.gallery-item.expanded {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 90vmin;
-    height: 90vmin;
-    z-index: 2000;
-    border-radius: 15px;
+.gallery-item.zoom {
+    transform: scale(1.15);
+    z-index: 100;
+    box-shadow: 0 20px 50px rgba(212, 175, 55, 0.5);
 }
 
-.gallery-item.expanded img {
+.gallery-item.zoom img {
     transform: scale(1);
-}
-
-.gallery-overlay.show {
-    transform: translateY(0);
-}
-
-.gallery-backdrop {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: rgba(0, 0, 0, 0.9);
-    z-index: 1999;
-    display: none;
-}
-
-.gallery-backdrop.active {
-    display: block;
 }
 
 /* Sección Contacto */

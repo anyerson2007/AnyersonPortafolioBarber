@@ -127,37 +127,22 @@ document.querySelectorAll('.gallery-item').forEach(item => {
     });
 });
 
-// Funcionalidad para expandir imágenes de galería al hacer clic
+// Funcionalidad para agrandar imágenes de galería al hacer clic
 const galleryItems = document.querySelectorAll('.gallery-item');
-let backdrop = document.createElement('div');
-backdrop.className = 'gallery-backdrop';
-document.body.appendChild(backdrop);
 
 galleryItems.forEach(item => {
-    item.addEventListener('click', function(e) {
-        if (!this.classList.contains('expanded')) {
-            this.classList.add('expanded');
-            backdrop.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
+    item.addEventListener('click', function() {
+        // Remover zoom de todas las imágenes
+        galleryItems.forEach(i => i.classList.remove('zoom'));
+        // Agregar zoom a la imagen clickeada
+        this.classList.add('zoom');
     });
 });
 
-backdrop.addEventListener('click', function() {
-    document.querySelectorAll('.gallery-item.expanded').forEach(item => {
-        item.classList.remove('expanded');
-    });
-    backdrop.classList.remove('active');
-    document.body.style.overflow = 'auto';
-});
-
-document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') {
-        document.querySelectorAll('.gallery-item.expanded').forEach(item => {
-            item.classList.remove('expanded');
-        });
-        backdrop.classList.remove('active');
-        document.body.style.overflow = 'auto';
+// Cerrar zoom al hacer clic fuera
+document.addEventListener('click', function(e) {
+    if (!e.target.closest('.gallery-item')) {
+        galleryItems.forEach(item => item.classList.remove('zoom'));
     }
 });
 
