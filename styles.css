@@ -21,7 +21,7 @@ body {
     overflow-x: hidden;
 }
 
-/* Navegación Lateral */
+/*SIDEBAR*/
 .sidebar {
     position: fixed;
     left: 0;
@@ -47,7 +47,7 @@ body {
     height: 120px;
     object-fit: contain;
     filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.5));
-    border-radius: 50%;
+    border-radius: 30%;
 }
 
 .nav-menu {
@@ -112,7 +112,7 @@ body {
     transform: scale(1.1);
 }
 
-/* Menú Hamburguesa */
+/* ===================== HAMBURGUESA ===================== */
 .menu-toggle {
     display: none;
     position: fixed;
@@ -134,7 +134,7 @@ body {
     background-color: var(--dark-gold);
 }
 
-/* Contenido Principal */
+/* ===================== CONTENIDO ===================== */
 .content {
     margin-left: 280px;
     min-height: 100vh;
@@ -167,10 +167,11 @@ body {
     background-color: var(--gold);
 }
 
-/* Sección Hero */
+/* ===================== HERO ===================== */
 .hero {
     background: linear-gradient(135deg, var(--black) 0%, var(--light-black) 100%);
     text-align: center;
+    position: relative;
 }
 
 .hero-content {
@@ -217,7 +218,69 @@ body {
     box-shadow: 0 8px 30px rgba(212, 175, 55, 0.5);
 }
 
-/* Sección Sobre Mí */
+/* ===================== SCROLL DOWN ARROW ===================== */
+.scroll-down {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.scroll-down-text {
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.85;
+    font-weight: 600;
+    animation: fadeUpText 2.5s ease infinite;
+}
+
+.scroll-arrow {
+    width: 48px;
+    height: 48px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-size: 1.1rem;
+    animation: bounceArrow 2s ease infinite;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);
+}
+
+.scroll-down:hover .scroll-arrow {
+    background-color: var(--gold);
+    color: var(--black);
+    transform: scale(1.12);
+}
+
+@keyframes bounceArrow {
+    0%, 100% {
+        transform: translateY(0);
+        box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);
+    }
+    50% {
+        transform: translateY(8px);
+        box-shadow: 0 8px 20px rgba(212, 175, 55, 0.5);
+    }
+}
+
+@keyframes fadeUpText {
+    0%, 100% { opacity: 0.6; }
+    50%       { opacity: 1; }
+}
+
+/* ===================== SOBRE MÍ ===================== */
 .about {
     background-color: var(--light-black);
 }
@@ -253,7 +316,7 @@ body {
     color: var(--gold);
 }
 
-/* Sección Servicios */
+/* ===================== SERVICIOS ===================== */
 .services {
     background-color: var(--black);
 }
@@ -273,12 +336,40 @@ body {
     text-align: center;
     transition: all 0.3s ease;
     border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
 }
 
 .service-card:hover {
     border-color: var(--gold);
     transform: translateY(-10px);
     box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+}
+
+/* Nuevo servicio destacado */
+.service-card--featured {
+    border-color: var(--gold);
+    background: linear-gradient(135deg, var(--light-black) 0%, #221c08 100%);
+    box-shadow: 0 5px 25px rgba(212, 175, 55, 0.15);
+}
+
+.service-card--featured:hover {
+    box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+    transform: translateY(-12px);
+}
+
+.service-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background-color: var(--gold);
+    color: var(--black);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.3rem 0.75rem;
+    border-radius: 20px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
 }
 
 .service-icon {
@@ -292,6 +383,11 @@ body {
     justify-content: center;
     font-size: 2rem;
     color: var(--black);
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover .service-icon {
+    transform: rotate(10deg) scale(1.08);
 }
 
 .service-card h3 {
@@ -306,7 +402,7 @@ body {
     line-height: 1.6;
 }
 
-/* Sección Galería */
+/* ===================== GALERÍA ===================== */
 .gallery {
     background-color: var(--light-black);
 }
@@ -333,6 +429,7 @@ body {
     height: 100%;
     object-fit: cover;
     transition: transform 0.5s ease;
+    display: block;
 }
 
 .gallery-overlay {
@@ -353,23 +450,223 @@ body {
 }
 
 .gallery-item:hover img {
-    transform: scale(1.1);
+    transform: scale(1.08);
 }
 
 .gallery-item:hover .gallery-overlay {
     transform: translateY(0);
 }
 
-.gallery-item.zoom {
-    transform: scale(1.15);
-    z-index: 100;
-    box-shadow: 0 20px 50px rgba(212, 175, 55, 0.5);
+/* Botón de zoom en cada item */
+.gallery-zoom-btn {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 38px;
+    height: 38px;
+    background-color: rgba(0, 0, 0, 0.6);
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    color: var(--gold);
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
+    z-index: 5;
 }
 
-.gallery-item.zoom img {
+.gallery-item:hover .gallery-zoom-btn {
+    opacity: 1;
     transform: scale(1);
 }
-/* Testimonios*/
+
+.gallery-zoom-btn:hover {
+    background-color: var(--gold);
+    color: var(--black);
+}
+
+/* ===================== LIGHTBOX ===================== */
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.95);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    animation: lightboxFadeIn 0.25s ease;
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+@keyframes lightboxFadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.lightbox-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    max-width: calc(100vw - 160px);
+    max-height: 90vh;
+    width: 100%;
+}
+
+.lightbox-img-wrapper {
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-height: 75vh;
+    max-width: 100%;
+    border: 2px solid rgba(212, 175, 55, 0.3);
+    border-radius: 10px;
+    background-color: var(--black);
+    cursor: grab;
+    position: relative;
+}
+
+.lightbox-img-wrapper:active {
+    cursor: grabbing;
+}
+
+#lightboxImg {
+    max-width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+    transition: transform 0.25s ease;
+    transform-origin: center center;
+    user-select: none;
+    pointer-events: none;
+    border-radius: 8px;
+}
+
+.lightbox-caption {
+    color: var(--gold);
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-align: center;
+}
+
+/* Controles de zoom */
+.lightbox-zoom-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background-color: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 30px;
+    padding: 0.4rem 1rem;
+}
+
+.lightbox-zoom-btn {
+    width: 34px;
+    height: 34px;
+    background: transparent;
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    border-radius: 50%;
+    color: var(--gold);
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.lightbox-zoom-btn:hover {
+    background-color: var(--gold);
+    color: var(--black);
+    border-color: var(--gold);
+}
+
+.zoom-level {
+    color: var(--text-gray);
+    font-size: 0.9rem;
+    min-width: 44px;
+    text-align: center;
+}
+
+/* Botón cerrar */
+.lightbox-close {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.5rem;
+    width: 44px;
+    height: 44px;
+    background-color: rgba(212, 175, 55, 0.15);
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    color: var(--gold);
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 10001;
+}
+
+.lightbox-close:hover {
+    background-color: var(--gold);
+    color: var(--black);
+    transform: rotate(90deg);
+}
+
+/* Botones navegar */
+.lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 52px;
+    height: 52px;
+    background-color: rgba(212, 175, 55, 0.12);
+    border: 1.5px solid rgba(212, 175, 55, 0.5);
+    border-radius: 50%;
+    color: var(--gold);
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 10001;
+}
+
+.lightbox-prev { left: 1.5rem; }
+.lightbox-next { right: 1.5rem; }
+
+.lightbox-nav:hover {
+    background-color: var(--gold);
+    color: var(--black);
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* Contador */
+.lightbox-counter {
+    position: absolute;
+    bottom: 1.2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(0, 0, 0, 0.6);
+    color: var(--gold);
+    font-size: 0.85rem;
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+/* ===================== TESTIMONIOS ===================== */
 .testimonials {
     background-color: var(--black);
 }
@@ -403,7 +700,7 @@ body {
     object-fit: contain;
 }
 
-/* Sección Contacto */
+/* ===================== CONTACTO ===================== */
 .contact {
     background-color: var(--black);
 }
@@ -477,7 +774,7 @@ body {
     box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
 }
 
-/* Responsive */
+/* ===================== RESPONSIVE ===================== */
 @media (max-width: 768px) {
     .sidebar {
         transform: translateX(-100%);
@@ -533,6 +830,34 @@ body {
         width: 100%;
         justify-content: center;
     }
+
+    /* Lightbox en móvil */
+    .lightbox-content {
+        max-width: 100vw;
+        padding: 0 0.5rem;
+    }
+
+    .lightbox-nav {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+
+    .lightbox-prev { left: 0.4rem; }
+    .lightbox-next { right: 0.4rem; }
+
+    #lightboxImg {
+        max-height: 65vh;
+    }
+
+    .scroll-down-text {
+        font-size: 0.75rem;
+    }
+
+    .scroll-arrow {
+        width: 40px;
+        height: 40px;
+    }
 }
 
 @media (max-width: 480px) {
@@ -542,5 +867,10 @@ body {
 
     .services-grid {
         grid-template-columns: 1fr;
+    }
+
+    .lightbox-zoom-controls {
+        gap: 0.4rem;
+        padding: 0.3rem 0.6rem;
     }
 }

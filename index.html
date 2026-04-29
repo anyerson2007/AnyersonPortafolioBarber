@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anyerson Contreras - Barbería a Domicilio</title>
+    <title>Barbero Anyerson</title>
     <link rel="icon" type="image/png" href="attached_assets/image_1759871849997.png">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -12,7 +12,7 @@
     <!-- Navegación Lateral -->
     <nav class="sidebar">
         <div class="logo-container">
-            <img src="attached_assets/image_1759871849997.png" alt="AC Logo" class="logo">
+            <img src="attached_assets/logo.jpg" alt="Logo" class="logo">
         </div>
         <ul class="nav-menu">
             <li><a href="#inicio" class="nav-link active"><i class="fas fa-home"></i> Inicio</a></li>
@@ -23,8 +23,8 @@
         </ul>
         <div class="social-links">
             <a href="https://wa.me/3115089184" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-            <a href="https://www.instagram.com/contreras_452/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
-            <a href="https://www.tiktok.com/@any_mas_ter17" target="_blank" title="TikTok"><i class="fab fa-tiktok"></i></a>
+            <a href="https://www.instagram.com/any_barberc?igsh=c2V2aGxheXJqdWQz" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.tiktok.com/@barber_anyerson?_r=1&_t=ZS-95vdq8LYDCv" target="_blank" title="TikTok"><i class="fab fa-tiktok"></i></a>
         </div>
     </nav>
 
@@ -41,14 +41,21 @@
                 <h1 class="hero-title">Anyerson Contreras</h1>
                 <p class="hero-subtitle">Barbero Profesional a Domicilio</p>
                 <p class="hero-slogan">"Exclusividad y estilo a domicilio"</p>
-                <a href="#contacto" class="cta-button">Reservar Cita</a>
+                <a href="#contacto" class="cta-button">Reservar Cita!</a>
             </div>
+            <!-- Flecha animada hacia abajo -->
+            <a href="#sobre-mi" class="scroll-down" aria-label="Descubrir más">
+                <span class="scroll-down-text">Descubre más</span>
+                <div class="scroll-arrow">
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </a>
         </section>
 
         <!-- Sección Sobre Mí -->
         <section id="sobre-mi" class="section about">
             <div class="profile-photo">
-                <img src="./attached_assets/Captura desde 2025-10-07 19-42-16.png"Anyerson Contreras">
+                <img src="./attached_assets/about_me.jpg" alt="Imagen del apartado sobre mi en el circulo">
             </div>
             <h2 class="section-title">Sobre Mí</h2>
             <div class="about-content">
@@ -92,6 +99,14 @@
                     <h3>Asesoramiento</h3>
                     <p>Consejería personalizada para encontrar el estilo perfecto para ti</p>
                 </div>
+                <!-- Nuevo servicio: Experiencia Facial -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Experiencia Facial</h3>
+                    <p>Limpieza profunda, hidratación y cuidado de la piel para una experiencia completa de bienestar masculino.</p>
+                </div>
             </div>
         </section>
 
@@ -100,36 +115,69 @@
             <h2 class="section-title">Mi Trabajo</h2>
             <div class="gallery-grid">
                 <div class="gallery-item">
-                    <img src="./attached_assets/Corte.jpeg" alt="Trabajo 1">
+                    <img src="./attached_assets/layered_cut.jpg" alt="Corte Degradado">
                     <div class="gallery-overlay">
                         <p>Corte Degradado</p>
                     </div>
+                    <button class="gallery-zoom-btn" aria-label="Ver en pantalla completa">
+                        <i class="fas fa-expand"></i>
+                    </button>
                 </div>
                 <div class="gallery-item">
-                    <img src="./attached_assets/cor2.jpeg" alt="Trabajo 2">
+                    <img src="./attached_assets/classic__style.jpg" alt="Estilo Clásico">
                     <div class="gallery-overlay">
                         <p>Estilo Clásico</p>
                     </div>
+                    <button class="gallery-zoom-btn" aria-label="Ver en pantalla completa">
+                        <i class="fas fa-expand"></i>
+                    </button>
                 </div>
                 <div class="gallery-item">
-                    <img src="./attached_assets/WhatsApp Image 2025-10-07 at 6.42.50 PM.jpeg" alt="Trabajo 3">
+                    <img src="./attached_assets/urban_style.jpg" alt="Estilo Urbano">
                     <div class="gallery-overlay">
-                        <p>Estilo Clasico</p>
+                        <p>Estilo Urbano</p>
                     </div>
+                    <button class="gallery-zoom-btn" aria-label="Ver en pantalla completa">
+                        <i class="fas fa-expand"></i>
+                    </button>
                 </div>
                 <div class="gallery-item">
-                    <img src="./attached_assets/WhatsApp Image 2025-10-07 at 7.56.31 PM.jpeg" alt="Trabajo 4">
+                    <img src="./attached_assets/home_address.jpg" alt="Domicilio">
                     <div class="gallery-overlay">
                         <p>Domicilio</p>
                     </div>
-                </div>
-                 
+                    <button class="gallery-zoom-btn" aria-label="Ver en pantalla completa">
+                        <i class="fas fa-expand"></i>
+                    </button>
                 </div>
             </div>
         </section>
 
-
-      
+        <!-- Modal Lightbox para galería -->
+        <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visor de imagen">
+            <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar">
+                <i class="fas fa-times"></i>
+            </button>
+            <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Anterior">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <div class="lightbox-content">
+                <div class="lightbox-img-wrapper" id="lightboxImgWrapper">
+                    <img src="" alt="" id="lightboxImg">
+                </div>
+                <p class="lightbox-caption" id="lightboxCaption"></p>
+                <div class="lightbox-zoom-controls">
+                    <button class="lightbox-zoom-btn" id="zoomOut" aria-label="Alejar"><i class="fas fa-search-minus"></i></button>
+                    <span class="zoom-level" id="zoomLevel">100%</span>
+                    <button class="lightbox-zoom-btn" id="zoomIn" aria-label="Acercar"><i class="fas fa-search-plus"></i></button>
+                    <button class="lightbox-zoom-btn" id="zoomReset" aria-label="Restablecer zoom"><i class="fas fa-compress-arrows-alt"></i></button>
+                </div>
+            </div>
+            <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Siguiente">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            <div class="lightbox-counter" id="lightboxCounter">1 / 4</div>
+        </div>
 
         <!-- Sección Contacto -->
         <section id="contacto" class="section contact">
@@ -140,18 +188,16 @@
                     <a href="https://wa.me/3115089184" target="_blank" class="contact-btn whatsapp">
                         <i class="fab fa-whatsapp"></i> WhatsApp
                     </a>
-                    <a href="https://www.instagram.com/contreras_452/" target="_blank" class="contact-btn instagram">
+                    <a href="https://www.instagram.com/any_barberc?igsh=c2V2aGxheXJqdWQz" target="_blank" class="contact-btn instagram">
                         <i class="fab fa-instagram"></i> Instagram
                     </a>
-                    <a href="https://www.tiktok.com/@any_mas_ter17" target="_blank" class="contact-btn tiktok">
+                    <a href="https://www.tiktok.com/@barber_anyerson?_r=1&_t=ZS-95vdq8LYDCv" target="_blank" class="contact-btn tiktok">
                         <i class="fab fa-tiktok"></i> TikTok
                     </a>
                 </div>
             </div>
         </section>
-       
     </main>
-
     <script src="script.js"></script>
 </body>
 </html>
